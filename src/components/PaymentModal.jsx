@@ -10,6 +10,7 @@ export default function PaymentModal({setShowModel,payments,setPayments}) {
     const[paymentType,setPaymentType]=useState("Full");
     const[paymentAmount,setPaymentAmount]=useState("")
     const[error,setError]=useState("")
+    const[amountError,setAmountError]=useState("")
     const [date, setDate] = useState(
   new Date().toISOString().split("T")[0]
 );
@@ -57,6 +58,7 @@ setSelectedBills([]);
 setPaymentAmount("");
 setPaymentType("Full");
 setError("");
+setAmountError("")
 setReference(`PAY-${Date.now()}`);
 
 setShowModel(false);
@@ -139,6 +141,7 @@ setShowModel(false);
                 setPaymentType("Partial")
                 setPaymentAmount("")
                 setError("")
+                setAmountError("")
             }}/>Partial
         </label>
         </div>
@@ -152,13 +155,18 @@ setShowModel(false);
     if (paymentType === "Partial") {
       if (Number(e.target.value) <= totalOutstanding) {
         setPaymentAmount(e.target.value);
-        setError("");
+        setAmountError("");
       } else {
         setError("Payment cannot exceed outstanding amount");
       }
     }
   }}
 />
+{amountError && (
+  <p style={{ color: "red", fontSize: "14px", marginTop: "5px" }}>
+    {amountError}
+  </p>
+)}
 <div className="actions">
   <button
     className="save-btn"
