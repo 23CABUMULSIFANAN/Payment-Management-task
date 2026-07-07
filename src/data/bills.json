@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "supplierId": 1,
+    "billNo": "INV001",
+    "amount": 5000
+  },
+  {
+    "id": 2,
+    "supplierId": 1,
+    "billNo": "INV002",
+    "amount": 3000
+  },
+  {
+    "id": 3,
+    "supplierId": 2,
+    "billNo": "INV003",
+    "amount": 7000
+  },
+  {
+    "id": 4,
+    "supplierId": 3,
+    "billNo": "INV004",
+    "amount": 2500
+  },
+   {
+    "id": 5,
+    "supplierId": 4,
+    "billNo": "INV005",
+    "amount": 7500
+  },
+   {
+    "id": 6,
+    "supplierId": 4,
+    "billNo": "INV006",
+    "amount": 5000
+  }
+
+]

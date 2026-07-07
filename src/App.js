@@ -1,25 +1,58 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState ,useEffect} from 'react'
+import PaymentTable from './components/PaymentTable'
+import PaymentModal from './components/PaymentModal'
+import "../src/App.css"
+import ViewPaymentModal from "./components/ViewPaymentModal";
+export default function App() {
+  const [showModel,setShowModel]=useState(false)
+  const [payments, setPayments] = useState(() => {
+  const savedPayments = localStorage.getItem("payments");   
+  return savedPayments ? JSON.parse(savedPayments) : [];
+});
+const [selectedPayment, setSelectedPayment] = useState(null);
+  const [showViewModal, setShowViewModal] = useState(false);
+useEffect(() => {
+  localStorage.setItem("payments", JSON.stringify(payments));
+}, [payments]);
 
-function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    <div className='App'>
+      <h1>💳 Payment Management</h1>
 
-export default App;
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+  <h2>Payments</h2>
+
+  <button
+  onClick={() => {
+    setShowViewModal(false);
+    setShowModel(true);
+  }}
+>
+  + Add Payment
+</button>
+</div>
+
+<PaymentTable payments={payments}
+setSelectedPayment={setSelectedPayment}
+  setShowViewModal={setShowViewModal}
+  setShowModel={setShowModel}
+ />
+      
+
+      
+
+     {showModel ? (
+  <PaymentModal
+    setShowModel={setShowModel}
+    payments={payments}
+    setPayments={setPayments}
+  />
+) : showViewModal ? (
+  <ViewPaymentModal
+    payment={selectedPayment}
+    setShowViewModal={setShowViewModal}
+  />
+) : null}
+    </div>
+  )
+}
