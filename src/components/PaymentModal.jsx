@@ -157,7 +157,7 @@ setShowModel(false);
         setPaymentAmount(e.target.value);
         setAmountError("");
       } else {
-        setError("Payment cannot exceed outstanding amount");
+        setAmountError("Payment cannot exceed outstanding amount");
       }
     }
   }}
